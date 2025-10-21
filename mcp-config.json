@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "taskmanager": {
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "/Users/prajith/Documents/Sandbox/DotNet/csharp-sdk/simpletask/TaskManager.McpServer/TaskManager.McpServer.csproj"
+      ],
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

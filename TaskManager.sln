@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Api", "TaskManager.Api\TaskManager.Api.csproj", "{BB4BD5EB-4C26-45F2-9FE7-242950D9AA1C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.McpServer", "TaskManager.McpServer\TaskManager.McpServer.csproj", "{D85069D2-775C-4C3D-8E53-380250155F88}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{BB4BD5EB-4C26-45F2-9FE7-242950D9AA1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB4BD5EB-4C26-45F2-9FE7-242950D9AA1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB4BD5EB-4C26-45F2-9FE7-242950D9AA1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB4BD5EB-4C26-45F2-9FE7-242950D9AA1C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D85069D2-775C-4C3D-8E53-380250155F88}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D85069D2-775C-4C3D-8E53-380250155F88}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D85069D2-775C-4C3D-8E53-380250155F88}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D85069D2-775C-4C3D-8E53-380250155F88}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

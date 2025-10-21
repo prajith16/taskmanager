@@ -1,0 +1,82 @@
+<div class="task-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>
+        <div class="header-content">
+          <h1>
+            <mat-icon>task_alt</mat-icon>
+            Task Manager
+          </h1>
+          <button mat-raised-button color="primary" (click)="openAddDialog()">
+            <mat-icon>add</mat-icon>
+            Add Task
+          </button>
+        </div>
+      </mat-card-title>
+    </mat-card-header>
+  </mat-card>
+
+  <mat-card class="table-card">
+    <mat-card-content>
+      <table mat-table [dataSource]="tasks" class="task-table">
+        <!-- Task Column -->
+        <ng-container matColumnDef="task">
+          <th mat-header-cell *matHeaderCellDef>Task</th>
+          <td mat-cell *matCellDef="let task">
+            <span [class.completed-task]="task.isComplete">{{ task.task }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let task">
+            <div class="status-chips">
+              <mat-chip [class.active-chip]="task.isActive" [class.inactive-chip]="!task.isActive">
+                {{ task.isActive ? 'Active' : 'Inactive' }}
+              </mat-chip>
+              <mat-chip [class.complete-chip]="task.isComplete" [class.pending-chip]="!task.isComplete">
+                {{ task.isComplete ? 'Complete' : 'Pending' }}
+              </mat-chip>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Completed Date Column -->
+        <ng-container matColumnDef="completedDateTime">
+          <th mat-header-cell *matHeaderCellDef>Completed Date</th>
+          <td mat-cell *matCellDef="let task">
+            {{ task.completedDateTime ? (task.completedDateTime | date: 'short') : '-' }}
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let task">
+            <div class="action-buttons">
+              <button mat-icon-button color="accent" (click)="openEditDialog(task)" matTooltip="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="primary" (click)="completeTask(task)" 
+                      [disabled]="task.isComplete" matTooltip="Complete">
+                <mat-icon>check_circle</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteTask(task)" matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <div *ngIf="tasks.length === 0" class="no-tasks">
+        <mat-icon>inbox</mat-icon>
+        <p>No tasks yet. Click "Add Task" to get started!</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

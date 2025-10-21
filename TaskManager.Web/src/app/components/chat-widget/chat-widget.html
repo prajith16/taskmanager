@@ -1,0 +1,107 @@
+<div class="chat-widget" [class.minimized]="isMinimized">
+  <div class="chat-header">
+    <div class="header-title">
+      <mat-icon>chat</mat-icon>
+      <span>MCP Assistant</span>
+    </div>
+    <div class="header-actions">
+      <button mat-icon-button (click)="clearChat()" matTooltip="Clear Chat">
+        <mat-icon>delete_sweep</mat-icon>
+      </button>
+      <button mat-icon-button (click)="toggleMinimize()" [matTooltip]="isMinimized ? 'Expand' : 'Minimize'">
+        <mat-icon>{{ isMinimized ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="chat-body" *ngIf="!isMinimized">
+    <div class="chat-messages">
+      <div *ngFor="let message of messages" 
+           class="message"
+           [class.user-message]="message.role === 'user'"
+           [class.assistant-message]="message.role === 'assistant'"
+           [class.system-message]="message.role === 'system'">
+        <div class="message-avatar">
+          <mat-icon *ngIf="message.role === 'user'">person</mat-icon>
+          <mat-icon *ngIf="message.role === 'assistant'">smart_toy</mat-icon>
+          <mat-icon *ngIf="message.role === 'system'">info</mat-icon>
+        </div>
+        <div class="message-content">
+          <!-- Regular text message -->
+          <div *ngIf="!message.messageType || message.messageType === 'text'" class="message-text">{{ message.content }}</div>
+          
+          <!-- Interactive tasks message -->
+          <div *ngIf="message.messageType === 'tasks'" class="tasks-message">
+            <div class="tasks-title">{{ message.tasksTitle }}</div>
+            <div class="tasks-list">
+              <div *ngFor="let task of message.tasks" class="task-item" [class.completed-task]="task.isComplete">
+                <div class="task-info">
+                  <div class="task-header">
+                    <span class="task-id">[{{ task.taskId }}]</span>
+                    <span class="task-description">{{ task.task }}</span>
+                  </div>
+                  <div class="task-status">
+                    <span *ngIf="task.isActive !== undefined" class="status-badge" [class.active]="task.isActive">
+                      {{ task.isActive ? '✅ Active' : '⛔ Inactive' }}
+                    </span>
+                    <span *ngIf="task.isComplete !== undefined" class="completion-badge" [class.complete]="task.isComplete">
+                      {{ task.isComplete ? '✔️ Complete' : '⏳ Pending' }}
+                    </span>
+                  </div>
+                  <div *ngIf="task.completedDateTime" class="completion-time">
+                    Completed: {{ task.completedDateTime | date: 'short' }}
+                  </div>
+                </div>
+                <div class="task-actions" *ngIf="!task.isComplete">
+                  <button mat-mini-fab 
+                          color="primary" 
+                          (click)="onCompleteTask(task.taskId)"
+                          [disabled]="isLoading"
+                          matTooltip="Complete Task"
+                          class="complete-btn">
+                    <mat-icon>check</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="message-time">{{ message.timestamp | date: 'short' }}</div>
+        </div>
+      </div>
+
+      <div *ngIf="isLoading" class="message assistant-message">
+        <div class="message-avatar">
+          <mat-icon>smart_toy</mat-icon>
+        </div>
+        <div class="message-content">
+          <mat-spinner diameter="24"></mat-spinner>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <mat-form-field appearance="outline" class="input-field">
+        <mat-label>Type your message...</mat-label>
+        <input matInput 
+               [(ngModel)]="userInput" 
+               (keyup.enter)="sendMessage()"
+               [disabled]="isLoading"
+               placeholder="Ask me to list tasks, complete task, etc.">
+      </mat-form-field>
+      <button mat-fab 
+              color="primary" 
+              (click)="sendMessage()" 
+              [disabled]="!userInput.trim() || isLoading"
+              class="send-button">
+        <mat-icon>send</mat-icon>
+      </button>
+    </div>
+
+    <div class="quick-actions">
+      <mat-chip (click)="userInput = 'show all tasks'; sendMessage()">📋 All Tasks</mat-chip>
+      <mat-chip (click)="userInput = 'show incomplete tasks'; sendMessage()">⏳ Incomplete</mat-chip>
+      <mat-chip (click)="userInput = 'help'; sendMessage()">❓ Help</mat-chip>
+    </div>
+  </div>
+</div>
